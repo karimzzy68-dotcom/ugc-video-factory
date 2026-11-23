@@ -19,6 +19,9 @@ Story: one gag with a twist; the punchline lands on a reaction close-up.
 Edit extras: laugh track after each punchline (Mirelo SFX, about 0.75 cr), sting at the end card (ElevenLabs Music, about 0.44 cr), caption, end card.
 Cost: 4 Seedream shots 14 cr plus 4 Kling std clips 21 cr plus audio about 1.2 cr.
 
+## C. SHORT CTA (direct-response, about 11 s)
+Hook 3 s + body 5 s + CTA 3 s, nothing else. Build each frame by editing a real or approved ad frame (reference 1) plus the product packshot (reference 2) so the face, body, outfit and room stay identical across hook, body and CTA. Video: start frame only, one clip per segment, joined in the edit. Use a link CTA ("order online, tap the link below") unless the user asks for a call CTA. Write the brand name inside a full sentence.
+
 ## Angle bank (pick a different one for every shot)
 Wide establishing; over-the-shoulder with blurred foreground shoulder; low-angle hero; worm's-eye from the floor; top-down on hands or product; side profile two-shot; extreme close-up on eyes; macro product insert; reaction close-up with push-in; fisheye door-peephole POV; hand pushing into the lens; mirror or phone-in-phone shot; high-angle selfie from above; first-person POV across a table; car dashboard wide; tripod full body at knee height. Each angle is defined by camera height, tilt, lens (mm) and subject size in frame.
 

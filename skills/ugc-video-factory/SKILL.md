@@ -13,7 +13,7 @@ One pipeline, two formats. Always run the gates in order. The user's money is sp
 
 ## 0. Read first (every run)
 1. The project's `CLAUDE.md` or README (product locks, approved characters, credential rules, folder map) and a `REALISM_GUIDE.md` if one exists. If there is no project file, ask the user for the product, the approved reference images and any claims they must avoid, then offer to save them in a `CLAUDE.md`.
-2. `references/formats.md` (the two formats), `references/prompts.md` (prompt blocks), `references/qa-and-edit.md` (checks, ffmpeg).
+2. `references/realism.md` (how real creators act, skin block, performance block, hook packages, wardrobe, pre-render checklist), `references/formats.md` (the formats), `references/prompts.md` (prompt blocks), `references/qa-and-edit.md` (checks, ffmpeg). Templates for the user's project are in the repo's `templates/` folder; offer them if the project has no CLAUDE.md. Helper scripts `scripts/check-clip.ps1` and `scripts/stitch.ps1` do the free checks and the stitch.
 3. Memory notes about casting, models and rules.
 
 ## 1. Standing rules (never break)
@@ -55,6 +55,19 @@ If a frame fails on one model twice, say so and propose the next model in this t
 **Step F, edit.** Trim to speech (silencedetect), concat at 24 fps, then add captions, laugh/sting/music, end card with ffmpeg. Keep total under the limit.
 
 **Step G, deliver and log.** Send the final file. Save prompts next to outputs (`.prompt.txt`), record job ids and spend in a README beside the clips, and add any new lesson to the project's CLAUDE.md lessons list (create one if missing).
+
+## 2b. Lessons that save credits (apply every run)
+- **Edit the real frame.** The most realistic route to a product shot: pass a real or approved frame as reference 1 and the product as reference 2, and ask to swap the prop only. Face, body, outfit and room stay identical.
+- **Keep the reference list short**: the woman plus the product; add a scene frame only when editing. Long lists cause face drift.
+- **State the real size and the light** for the product ("about 13 cm, about as tall as her hand"; "lit by the same light as her skin, soft cast shadow") or it looks pasted on and oversized.
+- **Put the brand name inside a full sentence** in the CTA. A lone brand name as the whole line can get dropped by the video model.
+- **Spell tricky names phonetically inside the quotes only**; a pronunciation guide outside the quotes gets read aloud.
+- **A clip that fails instantly means the start frame is being rejected**: remake the frame, never resubmit it.
+- **Do not copy props from a sample video blindly** (a glass of water belongs to a drink supplement, not a topical gel).
+- **Over-asking for "unretouched, blemishes, clutter" makes skin harsh**; ask for pores and sheen.
+- **Small contact sheets hide face drift**: check frames full size.
+- A finished winning still used as a style reference pulls colour toward its cast; use it for realism only and say not to copy its framing.
+- Read the script table back to the user before any clip; every clip must carry the action and emotion written in the table. Never silently write a calmer version.
 
 ## 3. Cleverness checklist (what separates good from average)
 - Sell the product through an ACTION on camera (tear, tilt, hand to lens), not by holding it still.

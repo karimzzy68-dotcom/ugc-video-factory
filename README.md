@@ -49,16 +49,33 @@ Put a `CLAUDE.md` in the folder where you work. The skill reads it first. Includ
 - Inspect every frame before spending video credits.
 - Report what was spent, what failed and what is unverified.
 
+## Quick start (5 steps)
+1. Install the skill (above) and connect a generator such as the Higgsfield MCP.
+2. Make a project folder; copy `templates/PROJECT_CLAUDE.md` into it as `CLAUDE.md` and fill in your product lock, characters and claims rules.
+3. Put a product packshot and your character face references in `reference/`.
+4. In Claude Code, in that folder, say: *"Make a 15 second UGC ad for [product]. Link CTA."*
+5. Approve the script table, then the plan and cost, then watch it build frames, clips and the final edit. Nothing paid runs without your yes.
+
+Full walkthrough with costs and troubleshooting: **[docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)**.
+
 ## Files
 ```
+docs/HOW-IT-WORKS.md        step-by-step workflow, costs, troubleshooting
+templates/PROJECT_CLAUDE.md fill-in project file: product lock, characters, rules
+templates/SCRIPT_TABLE.md   script table, hook package, A/B CTAs, boundary frames
+scripts/check-clip.ps1      free checks: frame sheet, speech end, Whisper transcript
+scripts/stitch.ps1          join clips into one 1080x1920, 24 fps video
 skills/ugc-video-factory/
-  SKILL.md                  pipeline, rules, model decision table
-  references/formats.md     UGC vs sitcom, angle bank, product notes
+  SKILL.md                  pipeline, rules, model decision table, lessons
+  references/realism.md     how real creators act, skin block, hooks, wardrobe, checklist
+  references/formats.md     UGC, sitcom, short CTA, angle bank, product notes
   references/styles.md      stylised looks and their prompt words
   references/models.md      model picker by role, backend mapping, costs
   references/prompts.md     prompt blocks
   references/qa-and-edit.md checks and ffmpeg commands
 ```
+
+The scripts are PowerShell (Windows, or `pwsh` on Mac and Linux). They need `ffmpeg` on your PATH; Whisper (`pip install openai-whisper`) is optional.
 
 ## Notes
 Model names, credit costs and quality claims reflect testing in Nov 2026 and will drift. The skill re-checks the backend's model list and cost endpoint before each plan.
