@@ -1,4 +1,4 @@
-# ugc-video-factory
+﻿# ugc-video-factory
 
 A Claude Code skill that turns "make an ad" into a repeatable pipeline for short AI product videos (under 10-15 s): brief, script table, cost plan, start frames, clips, edit, delivery.
 
@@ -17,14 +17,14 @@ Two main formats: **REAL UGC** (phone front-camera creator) and **90s romcom/sit
 Copy the skill folder into your Claude Code skills directory.
 
 ```bash
-git clone https://github.com/<you>/ugc-video-factory.git
+git clone https://github.com/karimzzy68-dotcom/ugc-video-factory.git
 cp -r ugc-video-factory/skills/ugc-video-factory ~/.claude/skills/
 ```
 
 On Windows PowerShell:
 
 ```powershell
-git clone https://github.com/<you>/ugc-video-factory.git
+git clone https://github.com/karimzzy68-dotcom/ugc-video-factory.git
 Copy-Item -Recurse ugc-video-factory\skills\ugc-video-factory $env:USERPROFILE\.claude\skills\
 ```
 
