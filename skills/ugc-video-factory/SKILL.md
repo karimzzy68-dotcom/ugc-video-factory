@@ -69,6 +69,13 @@ If a frame fails on one model twice, say so and propose the next model in this t
 - A finished winning still used as a style reference pulls colour toward its cast; use it for realism only and say not to copy its framing.
 - Read the script table back to the user before any clip; every clip must carry the action and emotion written in the table. Never silently write a calmer version.
 
+## 2c. Optional companion skills (use them if installed; never required)
+Check the skill list first. If a companion is missing, do the step by hand and mention it once.
+- **`rea-video` (clone a winner).** When the user shares a reference or winning ad ("make one like this"), run rea-video on it BEFORE Step B. It breaks the video into shots, hook, captions and overlays, audio and cut rhythm. Turn its report into the script table: copy the structure, timing and angles, never the face, the exact words or any real person. Rebuild with our own characters and product. Shots it flags as real footage stay out of scope unless the user owns the file.
+- **`reanimate` (clone a motion graphic or UI insert).** When the edit needs an animated insert, kinetic text, an app-screen mock, a loader or an end-card animation that matches a reference, hand that piece to reanimate and drop the recorded result into the edit. Do not generate it with the video model (models garble text and UI).
+- **`video-studio` and `earshot` (edit and sound).** For a polished edit (captions, cutouts, colour grade, sound design) or to check audio by listening, route Step F through them instead of raw ffmpeg.
+Rules still apply: generation stays text-free, nothing paid runs without a yes, and only AI characters the user owns are face references.
+
 ## 3. Cleverness checklist (what separates good from average)
 - Sell the product through an ACTION on camera (tear, tilt, hand to lens), not by holding it still.
 - Angle variety beats shot count: low, over-the-shoulder, top-down, profile, macro, push-in, fisheye peephole, mirror.

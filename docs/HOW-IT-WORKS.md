@@ -21,6 +21,9 @@ Start with one sentence, for example:
 
 Claude asks only what it cannot infer (product, format, length, CTA). If you are unsure: **UGC for conversion tests, sitcom for attention.**
 
+## 1b. Optional: start from a winning ad
+If you have a reference ad you want to match, give Claude the file or link and say "make one like this". With the **rea-video** companion skill installed, it first breaks that ad down (shots, hook, captions, audio, cut rhythm) and uses the report to draft your script table. It copies the structure and pacing only: your own characters, your own product, your own words. For animated inserts (kinetic text, app screens, end cards) the **reanimate** companion skill rebuilds the motion in code, and the result is dropped into the edit. Neither is required.
+
 ## 2. Gate 1: the script table (free)
 
 Claude writes one row per shot: time, camera angle, image, physical action, spoken line.

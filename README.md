@@ -49,6 +49,12 @@ Put a `CLAUDE.md` in the folder where you work. The skill reads it first. Includ
 - Inspect every frame before spending video credits.
 - Report what was spent, what failed and what is unverified.
 
+## Optional companion skills
+These are separate projects by other authors with their own licenses and setup; install them from their own pages. The skill uses them automatically when they are installed and does the step by hand when they are not.
+- **rea-video**: reverse-engineers a reference or winning ad (shots, hook, captions, audio, cuts). Use it to turn "make one like this" into a script table. Needs its own CLI, ffmpeg and Python 3.10+.
+- **reanimate**: clones an animation, motion graphic or UI insert from a reference into code, for kinetic text, app-screen inserts and end-card animations in the edit.
+- **video-studio / earshot**: a polished edit (captions, cutouts, grade, sound design) and audio checks by listening.
+
 ## Quick start (5 steps)
 1. Install the skill (above) and connect a generator such as the Higgsfield MCP.
 2. Make a project folder; copy `templates/PROJECT_CLAUDE.md` into it as `CLAUDE.md` and fill in your product lock, characters and claims rules.
