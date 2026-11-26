@@ -37,9 +37,9 @@ Edit the table until you like it. Nothing is generated yet.
 
 ## 3. Gate 2: the plan and cost (free)
 
-Claude shows a table: how many frames, which image model and why, how many clips, which video model, total credits (from the backend's cost check). **You must say yes before anything paid runs.**
+Claude shows a table: how many Seedream 5.5 frames, how many clips, which video model, total credits (from the backend's cost check). **You must say yes before anything paid runs.**
 
-Image model picks: Nano Banana 2.1 for people and scene edits, Seedream 5.5 for natural skin and film looks, GPT Image 2.5 for labels and text. Video: Kling 3.0.
+Images: Seedream 5.5 for everything. Video: Kling 3.0.
 
 ## 4. Frames (paid, cheap)
 
@@ -73,7 +73,6 @@ You get the final file. Prompts are saved beside every output, spend is logged i
 ## What it costs (Higgsfield credits seen, Nov 2026)
 | Item | About |
 |---|---|
-| Image frame, Nano Banana 2 | 1.5 |
 | Image frame, Seedream 5.5 | 3.5 |
 | Kling 3.0 clip | 1.75-2 per second |
 | A 4-shot ad (frames plus clips) | 25-35 |
@@ -92,10 +91,10 @@ Always trust the cost check over this table; prices change.
 |---|---|
 | Skin looks orange or oily | Use the skin block; drop any warm style reference |
 | Product looks pasted on or too big | State its real size in cm and say "lit by the same light, soft cast shadow" |
-| Label text is garbled | Use GPT Image 2.5, pass the real packshot, or overlay it in the edit |
+| Label text is garbled | Pass the real packshot, overlay it in the edit, or ask before using another model |
 | Clip fails instantly | The start frame is being rejected: remake the frame, do not resubmit it |
 | Lone brand name at the end gets dropped | Put it inside a full sentence ("Get BrandName online, tap the link below") |
 | Brand name pronounced wrong | Spell it phonetically inside the quotes only |
 | Face changes between shots | Keep the reference list short (woman plus product); edit the real frame instead of regenerating |
-| Filter blocks a harmless prompt | Reword, or try another image model; do not loosen moderation without a decision |
+| Filter blocks a harmless prompt | Reword, or ask before trying another image model; do not loosen moderation without a decision |
 | Three static talking heads | Add a physical action and a reaction to every row of the script table |

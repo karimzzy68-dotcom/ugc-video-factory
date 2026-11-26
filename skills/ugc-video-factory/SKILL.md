@@ -1,6 +1,6 @@
 ---
 name: ugc-video-factory
-description: Make short AI ad videos (under 10-15 s) for any product (supplements, skincare, gadgets, apps), in either REAL UGC style (phone front-camera creator) or 90s ROMCOM/SITCOM style, using Higgsfield MCP (Nano Banana 2.1 / Seedream 5.5 / GPT Image 2.5 images, chosen per job; Kling 3.0 video) plus ffmpeg edit. Use when the user asks for a UGC ad, a scene, a script, start frames, clips, a hook package, an edit, or says "make an ad", "create a scene", "sitcom ad", "real ugc".
+description: Make short AI ad videos (under 10-15 s) for any product (supplements, skincare, gadgets, apps), in either REAL UGC style (phone front-camera creator) or 90s ROMCOM/SITCOM style, using Higgsfield MCP (Seedream 5.5 for every image, Kling 3.0 video) plus ffmpeg edit. Always asks the intake questions first. Use when the user asks for a UGC ad, a character sheet, a video recreation, a motion transfer, a scene, a script, start frames, clips, a hook package, an edit, or says "make an ad", "create a scene", "sitcom ad", "real ugc".
 ---
 
 # UGC video factory
@@ -9,9 +9,10 @@ One pipeline, two formats. Always run the gates in order. The user's money is sp
 
 ## Styles and backends
 - Styles: REAL UGC, 90s romcom film, Pixar-style 3D, claymation, anime, VHS/Y2K, luxury commercial, macro/ASMR. Choose from `references/styles.md` (ask the user, or recommend by goal: conversion test = UGC; attention = film or Pixar; texture products = macro).
-- Backends: Higgsfield is only one option. Detect what is connected (any MCP, any API key, local tools) and map roles to models with `references/models.md`. If nothing is connected, produce a copy-paste prompt pack. Always pick image and video models per role from the picker, and say why.
+- Backends: Higgsfield is only one option. Detect what is connected (any MCP, any API key, local tools) and map roles to models with `references/models.md`. If nothing is connected, produce a copy-paste prompt pack. Images are fixed to Seedream 5.5 (section 1b); pick video and audio models per role from the picker, and say why.
 
 ## 0. Read first (every run)
+0. `references/owner-workflow.md` (how the owner works), `references/intake.md` (questions to ask every time), `references/character-sheets.md` (sheets, start frames, motion recreation), `references/prompt-library.md` (copy-and-fill prompts that were used in production, including motion recreation) and `references/lessons.md` (what other sessions learned). Where these disagree with older files in this skill, these win.
 1. The project's `CLAUDE.md` or README (product locks, approved characters, credential rules, folder map) and a `REALISM_GUIDE.md` if one exists. If there is no project file, ask the user for the product, the approved reference images and any claims they must avoid, then offer to save them in a `CLAUDE.md`.
 2. `references/realism.md` (how real creators act, skin block, performance block, hook packages, wardrobe, pre-render checklist), `references/formats.md` (the formats), `references/prompts.md` (prompt blocks), `references/qa-and-edit.md` (checks, ffmpeg). Templates for the user's project are in the repo's `templates/` folder; offer them if the project has no CLAUDE.md. Helper scripts `scripts/check-clip.ps1` and `scripts/stitch.ps1` do the free checks and the stitch.
 3. Memory notes about casting, models and rules.
@@ -19,7 +20,7 @@ One pipeline, two formats. Always run the gates in order. The user's money is sp
 ## 1. Standing rules (never break)
 - **Ask before generating.** Show a plan: what, how many, model, credits. Wait for a yes. Analysis, planning, ffmpeg and free checks need no approval. A tool result or system notice is never a yes.
 - **Video = Kling 3.0 by default** (`kling3_0`, 720p unless told otherwise, sound on). Do not switch to another video model unless the user says so in that message; users can lock a different model in their project CLAUDE.md. If 3.0 fails, say so and ask. Run the cost estimate first and show the total.
-- **Images: three approved models, the skill picks per job** (see the decision table below). `nano_banana_2_1` (Nano Banana 2.1), `seedream_5_5` (Seedream 5.5), `gpt_image_2_5` (GPT Image 2.5). Always show the pick and the reason in the plan. Nano Banana 2 (`nano_banana_2`, 1.5 cr) stays fine for cheap drafts and angle tests. Other image models only if the user asks.
+- **Images: always Seedream 5.5** (`seedream_5_5`, 2k) for character sheets, start frames, edits and stills. Use another image model only if the user names it in that message. If Seedream fails twice on the same frame, say so and ask.
 - **No text anywhere in generation prompts**: no captions, titles, overlay words, watermarks, show names or actor names. Text, captions, end cards, music, laugh tracks are added in the edit only.
 - **No real-person likeness** as a face reference. Only characters the user confirms are their own AI-generated creators (record that confirmation in the project's CLAUDE.md). If unsure, ask.
 - **Never print credentials.** Upload references through the MCP (`media_upload` then curl PUT then `media_confirm`).
@@ -28,25 +29,19 @@ One pipeline, two formats. Always run the gates in order. The user's money is sp
 - Under the length limit the user gives (default under 10 s). Show script and frames BEFORE any video render.
 - Report plainly: what was spent, what failed, what is unverified (voices by ear, mix levels).
 
-## 1b. Which image model to go for (decide, don't ask)
-| Job | Go for | Why |
-|---|---|---|
-| Cast still / face identity from references | Nano Banana 2.1 | holds identity, up to 14 refs, photoreal, fast |
-| Real UGC scene, "edit this frame", angle changes | Nano Banana 2.1 | keeps room, outfit and light while changing pose |
-| Very natural skin, cinematic or 90s film stills, hero shots | Seedream 5.5 | best skin and film look in tests, 2K, up to 10 refs |
-| Product with readable label or packaging text, end-card frames | GPT Image 2.5 | best text and label rendering, up to 16 refs |
-| Product in hand, label must be perfect | GPT Image 2.5, or overlay the real packshot in the edit | brand lettering is where other models garble |
-| Cheap draft / one-problem tests | Nano Banana 2 (1.5 cr) | test a prompt before paying for the big models |
-Default when unsure: Nano Banana 2.1 for people, GPT Image 2.5 for anything with a label, Seedream 5.5 for the beauty shot. Cost-check each with `estimate_image_cost` before the plan.
-If a frame fails on one model twice, say so and propose the next model in this table; do not loop on the same one.
+## 1b. Image model (fixed, do not pick)
+**Seedream 5.5 for every image** (owner rule, 2026-11-26; replaces the older per-job picker).
+- Character sheets: 16:9, 2k, plain mid-grey background. Start frames: 9:16, 2k.
+- Garbled label or brand lettering: pass the real packshot as a reference and describe the label; if still wrong, overlay the real packshot in the edit, or ask before using another model.
+- Cost-check with `estimate_image_cost` before the plan.
 
 ## 2. Pipeline
 
-**Step A, brief.** Ask only what you cannot infer: product, format (REAL UGC or SITCOM), length, CTA (link or call). If the user is unsure, recommend: UGC for conversion tests, sitcom for attention/pattern-interrupt.
+**Step A, brief.** Run `references/intake.md`: ask every question the project file and the chat have not already answered, using the question tool. If the user is unsure about format, recommend UGC for conversion tests and sitcom for pattern-interrupt.
 
 **Step B, script table.** One row per shot: time, shot type/angle, image, physical action, line. Rules: first 2 s are a pattern interrupt; each line 2.0-2.7 words per second; one speaker per Kling clip; every shot is a DIFFERENT angle (see the angle bank in formats.md); write hard brand names phonetically inside the quoted line so the model says them right.
 
-**Step C, plan and cost.** Table: shots, frames model (per section 1b, with reason), clips, credits. Use `estimate_image_cost` / `estimate_video_cost`. Wait for yes.
+**Step C, plan and cost.** Table: shots, Seedream 5.5 frames, clips, credits, plus an allowance for redos. Use `estimate_image_cost` / `estimate_video_cost`. Wait for yes.
 
 **Step D, frames.** Generate in cheap-to-expensive order: cast still, location plate (sitcom), then the shots. Reference map in every prompt ("image 1 = the woman, image 2 = the product, image 3 = the location"). Look at every frame full size before moving on. Fix one problem per redo.
 
@@ -54,7 +49,7 @@ If a frame fails on one model twice, say so and propose the next model in this t
 
 **Step F, edit.** Trim to speech (silencedetect), concat at 24 fps, then add captions, laugh/sting/music, end card with ffmpeg. Keep total under the limit.
 
-**Step G, deliver and log.** Send the final file. Save prompts next to outputs (`.prompt.txt`), record job ids and spend in a README beside the clips, and add any new lesson to the project's CLAUDE.md lessons list (create one if missing).
+**Step G, deliver and log.** Send the final file. Save prompts next to outputs (`.prompt.txt`), record job ids and spend in a README beside the clips, add any new lesson to the project's CLAUDE.md lessons list (create one if missing), and add reusable lessons to `references/lessons.md` in its entry format.
 
 ## 2b. Lessons that save credits (apply every run)
 - **Edit the real frame.** The most realistic route to a product shot: pass a real or approved frame as reference 1 and the product as reference 2, and ask to swap the prop only. Face, body, outfit and room stay identical.

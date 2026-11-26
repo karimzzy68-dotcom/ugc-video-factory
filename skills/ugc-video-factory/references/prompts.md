@@ -15,7 +15,7 @@
 1. "UGC raw smartphone video, vertical 9:16 format." (sitcom: "Cinematic 1990s romcom shot, 9:16.")
 2. Setting and who.
 3. Timed actions in order ("0-1 s she ..., then ...") each tied to a visible movement, with a human reaction (glance away and back, half-laugh, head shake, eyebrow raise, breath before the punchline).
-4. The quoted line only, with phonetic spelling inside the quotes (Rock-ettes). Never put a pronunciation guide outside the quotes.
+4. The quoted line only, with phonetic spelling inside the quotes (for example Brand-name). Never put a pronunciation guide outside the quotes.
 5. "She speaks only this line, once. After the last word she stays silent, mouth closed."
 6. Performance block: handheld sway, one natural blink every 2-3 s, uneven voice, small reaction after the last word.
 7. Negatives: no extra words, no music, no captions, no on-screen text, no frozen smile, no head bobbing.

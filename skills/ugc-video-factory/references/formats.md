@@ -8,7 +8,7 @@ Structure (from a studied Pinterest serum UGC: hook, handling, application, macr
 3. Macro (about 2 s): hands plus product, label readable, hand in foreground.
 4. CTA (3 s): tight push-in, smirk or nod, one line, pointing or inviting.
 Cast: one woman, one outfit, one room per script; different outfit and room per script. Handheld sway, about 70% lens contact, hands always doing something.
-Frames: Nano Banana 2 or Seedream 5.5 (Seedream 5.5 tested: very realistic skin, small garbling in tiny pack text).
+Frames: Seedream 5.5 (tested: very realistic skin, small garbling in tiny pack text).
 Cost for 4 shots: about 6-14 cr frames plus about 21 cr clips.
 
 ## B. 90s ROMCOM / SITCOM

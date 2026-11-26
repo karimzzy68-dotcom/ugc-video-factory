@@ -26,7 +26,7 @@ Copy this file into your project folder as `CLAUDE.md` and fill in the brackets.
 Record here, in your own words, that each character is an AI-generated model you own. Never use a real person's face as a reference.
 
 ## 4. Models
-- Images: Nano Banana 2.1 (people, scene edits), Seedream 5.5 (natural skin, film look), GPT Image 2.5 (labels, text). Drafts: Nano Banana 2.
+- Images: Seedream 5.5 for everything (sheets, start frames, edits).
 - Video: Kling 3.0, [720p or 1080p], sound on. [Change here if you lock another model.]
 - Backend: [Higgsfield MCP, or other]
 

@@ -5,7 +5,7 @@ Look at every frame full size: face, eyes, hands (five fingers), product count a
 
 ## After each clip
 - Frame sheet: `ffmpeg -i clip.mp4 -vf "fps=3,scale=240:-1,tile=6x1" sheet.jpg` then look for face-size drift, glance away, blur on the product, a blade-thin or warped product mid-motion.
-- Audio: `ffmpeg -i clip.mp4 -vn -ar 16000 -ac 1 clip.wav`, then Whisper `small` run from PowerShell (Git Bash Python segfaults; `medium` crashes). Compare with the intended line. Whisper cannot judge accent: the user listens.
+- Audio: `ffmpeg -i clip.mp4 -vn -ar 16000 -ac 1 clip.wav`, then Whisper `small` (see the Tools lesson in lessons.md; `medium` crashes). Compare with the intended line. Whisper cannot judge accent: the user listens.
 - Speech timing: `ffmpeg -i clip.wav -af silencedetect=n=-35dB:d=0.25 -f null -` to find where speech ends; trim about 0.5 s after the last word.
 
 ## Edit

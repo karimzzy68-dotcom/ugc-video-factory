@@ -25,9 +25,10 @@ Never assume a model exists: query the backend's model list and cost endpoint, s
 
 ## Step 3: recommendations (verified on the Higgsfield MCP, plus web research Nov 2026; web sources are vendor blogs, treat as directional and re-test)
 ### Images
+**Fixed rule: Seedream 5.5 for every image** (SKILL.md 1b). The table below applies only when the user names another model, or a backend has no Seedream (say so and ask).
 | Need | First choice | Alternatives | Notes |
 |---|---|---|---|
-| Real UGC cast and scenes (R1, R2) | Nano Banana 2 (1.5 cr, fast, holds identity) | Seedream 5.5 (3.5 cr, very natural skin; tested), Soul 2.0 (made for UGC/fashion), Nano Banana Pro (best consistency, slower) | Realism recipe + skin block |
+| Real UGC cast and scenes (R1, R2) | Seedream 5.5 (3.5 cr, very natural skin; tested) | Nano Banana 2 (1.5 cr, holds identity), Soul 2.0 (made for UGC/fashion), Nano Banana Pro (best consistency, slower) | Realism recipe + skin block |
 | Cinematic / 90s film stills | Seedream 5.5 (tested: good film shots), Soul Cinema, Cinema Studio Image 2.5 | Nano Banana Pro | add grain, halation, lens in words |
 | Product-accurate packaging (R3) | GPT Image 2 / 2.5 / 2.6 or OpenAI Hazel (best text), Nano Banana Pro | Grok Image 2.0 (sharp labels in edits), Ideogram 4.5 | or overlay the real packshot in the edit |
 | Pixar / 3D animated | Nano Banana 2 / Pro (the Pinterest Pixar prompts were made with it), Seedream | FLUX.2/3, Kling Image 4.0 | style words below; never name a studio's characters |

@@ -1,14 +1,14 @@
-﻿# ugc-video-factory
+# ugc-video-factory
 
 A Claude Code skill that turns "make an ad" into a repeatable pipeline for short AI product videos (under 10-15 s): brief, script table, cost plan, start frames, clips, edit, delivery.
 
 Two main formats: **REAL UGC** (phone front-camera creator) and **90s romcom/sitcom**. Extra styles: Pixar 3D, claymation, anime, VHS/Y2K, luxury commercial, macro/ASMR.
 
 ## What it does
-1. **Brief**: asks only what it cannot infer (product, format, length, CTA).
+1. **Brief**: asks the intake questions the project file has not answered (product, character, outfit, room, script format, length, hook, CTA, budget).
 2. **Script table**: one row per shot, a different angle each, pattern interrupt in the first 2 s, lines paced at 2.0-2.7 words per second.
 3. **Plan and cost**: shows models, number of images and clips, and credits. **Nothing paid runs until you say yes.**
-4. **Frames**: casts a character, builds the scene, makes each start frame. Picks the image model per job (Nano Banana 2.1 for people and scene edits, Seedream 5.5 for skin and film looks, GPT Image 2.5 for labels and text).
+4. **Frames**: casts a character, builds the scene, makes each start frame. Every image is made with Seedream 5.5.
 5. **Clips**: one Kling 3.0 clip per shot from its start frame, then checks each (frame sheet plus Whisper transcript).
 6. **Edit**: ffmpeg trim, concat, captions, music and end card. Text and music are added in the edit, never in generation.
 7. **Log**: saves prompts beside outputs, records spend, adds lessons to your project notes.
@@ -32,7 +32,7 @@ Then say "make an ad" or "create a UGC scene" in Claude Code.
 
 ## What you need
 - Claude Code.
-- An image and video backend. Built and tested on the **Higgsfield MCP** (Nano Banana, Seedream, GPT Image, Kling 3.0). Works with any other backend (fal, Replicate, OpenAI, Gemini, Runway...): the skill maps roles to models, and falls back to copy-paste prompt packs if nothing is connected. See `references/models.md`.
+- An image and video backend. Built and tested on the **Higgsfield MCP** (Seedream 5.5, Kling 3.0). Works with any other backend (fal, Replicate, OpenAI, Gemini, Runway...): the skill maps roles to models, and falls back to copy-paste prompt packs if nothing is connected. See `references/models.md`.
 - `ffmpeg` for the edit; Whisper (optional) for checking speech.
 
 ## Set up your project
@@ -73,6 +73,11 @@ scripts/check-clip.ps1      free checks: frame sheet, speech end, Whisper transc
 scripts/stitch.ps1          join clips into one 1080x1920, 24 fps video
 skills/ugc-video-factory/
   SKILL.md                  pipeline, rules, model decision table, lessons
+  references/prompt-library.md  copy-and-fill prompts, motion recreation
+  references/owner-workflow.md  order of work, redo rules
+  references/intake.md      questions asked every time
+  references/character-sheets.md  sheets, start frames, motion
+  references/lessons.md     lessons from real production
   references/realism.md     how real creators act, skin block, hooks, wardrobe, checklist
   references/formats.md     UGC, sitcom, short CTA, angle bank, product notes
   references/styles.md      stylised looks and their prompt words
